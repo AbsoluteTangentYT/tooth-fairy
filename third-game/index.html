@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Milk Teeth</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23f4ead6' d='M7 4c-4 2-4 8-2 13 1 3 1 11 4 11s3-9 7-9 4 9 7 9 3-8 4-11c2-5 2-11-2-13-4-1-6 1-9 1S11 3 7 4z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<style>
+  html, body { margin: 0; height: 100%; background: #05060b; overflow: hidden; }
+  #view { position: fixed; inset: 0; width: 100%; height: 100%; display: block; outline: none; }
+  #boot { position: fixed; inset: 0; background: #05060b; display: grid; place-items: center; z-index: 50; transition: opacity .7s; pointer-events: none; }
+  #boot.gone { opacity: 0; }
+  #boot i { display: block; width: 220px; height: 2px; background: #1b2030; }
+  #bootbar { display: block; height: 2px; background: #e9dcc0; transform-origin: 0 50%; transform: scaleX(0); transition: transform .3s; }
+  #boot div { display: grid; justify-items: center; gap: 26px; }
+  #boot svg { width: 58px; animation: breathe 3.2s ease-in-out infinite; }
+  #boot p { margin: 0; color: #a99a7c; font: italic 20px Fell, Georgia, serif; }
+  @keyframes breathe { 0%, 100% { opacity: .45; transform: translateY(2px); } 50% { opacity: 1; transform: translateY(-3px); } }
+  #boot[data-error]::after { content: attr(data-error); position: absolute; bottom: 20%; color: #c9b690; font: 16px Georgia, serif; }
+</style>
+<script type="importmap">
+{ "imports": { "three": "./lib/three/three.module.js", "three/addons/": "./lib/three/addons/" } }
+</script>
+</head>
+<body>
+<canvas id="view" tabindex="0"></canvas>
+<div id="ui"></div>
+<div id="boot"><div>
+  <svg viewBox="4 2 25 28"><path fill="#f4ead6" d="M7 4c-4 2-4 8-2 13 1 3 1 11 4 11s3-9 7-9 4 9 7 9 3-8 4-11c2-5 2-11-2-13-4-1-6 1-9 1S11 3 7 4z"/></svg>
+  <i><b id="bootbar"></b></i>
+  <p>Shaking out the pillow</p>
+</div></div>
+<script>
+  if (location.protocol === 'file:') document.getElementById('boot').dataset.error = 'Please open this from a small web server: python3 -m http.server, then http://localhost:8000';
+</script>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
