@@ -1,6 +1,6 @@
 # The Tooth Fairy
 
-![Her three faces, one from each game](the-three-of-them.jpg)
+<img src="the-three-of-them.jpg" alt="Her three faces, one from each game" width="480">
 
 One job: build a boss fight against the Tooth Fairy. These are the three games that came back, in the order you see them in the video.
 
