@@ -2,7 +2,7 @@
 
 <img src="the-three-of-them.jpg" alt="Her three faces, one from each game" width="480">
 
-One job: build a boss fight against the Tooth Fairy. These are the three games that came back, in the order you see them in the video.
+One job: build a boss fight against the Tooth Fairy. These are the three games that came back, in the order you see them in [the video](https://youtu.be/fvYRCENn7bg).
 
 | Folder | In the video |
 |---|---|
